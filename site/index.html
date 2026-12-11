@@ -518,57 +518,181 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
 
-    .mode-overlay { z-index: 35; }
-    .mode-card { width:min(520px,100%); }
-    .mode-options { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:22px; }
-    .mode-option { min-height:78px; border:1px solid rgba(119,149,205,.3); border-radius:12px; background:linear-gradient(145deg,rgba(43,57,82,.8),rgba(20,28,44,.9)); cursor:pointer; font-weight:800; }
-    .mode-option:hover { border-color:var(--gold); color:var(--gold); }
-    .room-entry { margin-top:16px; padding-top:15px; border-top:1px solid var(--line); }
-    .room-row { display:flex; gap:8px; margin-top:10px; }
-    .room-input { min-width:0; flex:1; height:44px; padding:0 12px; color:var(--text); background:#0c111bcc; border:1px solid var(--line); border-radius:9px; text-align:center; letter-spacing:.15em; font-size:1rem; }
-    .room-note { min-height:20px; margin:10px 0 0; color:#ffcf80; font-size:.78rem; }
-    .room-code { color:var(--gold); font-size:1.5rem; letter-spacing:.18em; font-weight:850; }
-    .chat-toggle { position:fixed; z-index:12; right:18px; bottom:18px; display:none; min-height:44px; padding:0 15px; border:1px solid var(--line); border-radius:999px; background:var(--panel-strong); cursor:pointer; }
+    .mode-overlay {
+      z-index: 35;
+      display: grid;
+      place-items: center;
+      overflow-y: auto;
+      padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+      background:
+        radial-gradient(ellipse at 50% 34%, rgba(44, 67, 105, .56), transparent 46%),
+        linear-gradient(145deg, rgba(5, 8, 15, .82), rgba(9, 13, 23, .93));
+    }
+    .mode-card {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: min(860px, 100%);
+      min-height: min(680px, calc(100dvh - 28px));
+      max-height: calc(100dvh - 28px);
+      overflow-y: auto;
+      margin: auto;
+      padding: clamp(26px, 5vw, 56px);
+      border: 1px solid rgba(165, 188, 229, .3);
+      border-radius: clamp(18px, 3vw, 30px);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(76, 110, 169, .18), transparent 55%),
+        linear-gradient(155deg, rgba(19, 27, 42, .97), rgba(11, 16, 27, .98));
+      box-shadow: 0 32px 100px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.1), 0 0 80px rgba(86, 128, 201, .12);
+      text-align: center;
+      scrollbar-width: thin;
+    }
+    .mode-hero { max-width: 620px; margin: 0 auto; }
+    .menu-piece {
+      display: grid;
+      place-items: center;
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 15px;
+      border: 1px solid rgba(255, 209, 102, .38);
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255,209,102,.14), rgba(67,91,137,.2));
+      color: var(--gold);
+      font: 3.25rem/1 Georgia, serif;
+      text-shadow: 0 5px 18px rgba(255,209,102,.3);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 12px 40px rgba(0,0,0,.2);
+    }
+    .mode-kicker { margin: 0 0 8px; color: #aebbd3; font-size: .68rem; font-weight: 800; letter-spacing: .28em; }
+    .mode-title { margin: 0; color: #f6f0df; font-size: clamp(2.25rem, 8vw, 5rem); font-weight: 900; letter-spacing: .075em; line-height: .98; text-shadow: 0 7px 35px rgba(0,0,0,.38); }
+    .mode-title span { color: var(--gold); }
+    .mode-card .modal-subtitle { max-width: 440px; margin: 13px auto 0; color: #aab5c9; font-size: clamp(.86rem, 2.5vw, 1rem); line-height: 1.55; }
+    .mode-options { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; width: min(660px,100%); margin: 30px auto 0; }
+    .mode-option {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      min-height: 92px;
+      gap: 14px;
+      padding: 17px;
+      border: 1px solid rgba(134, 164, 218, .28);
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(41, 56, 82, .78), rgba(18, 26, 40, .94));
+      text-align: left;
+      cursor: pointer;
+      transition: transform .18s ease, border-color .2s, box-shadow .2s, background .2s;
+    }
+    .mode-option:hover { transform: translateY(-3px); border-color: rgba(255,209,102,.68); background: linear-gradient(145deg, rgba(61,78,111,.88), rgba(22,33,51,.98)); box-shadow: 0 12px 34px rgba(0,0,0,.26), 0 0 28px rgba(255,209,102,.09); }
+    .mode-icon { display: grid; flex: 0 0 48px; place-items: center; width: 48px; height: 48px; border: 1px solid rgba(255,209,102,.25); border-radius: 14px; background: rgba(255,209,102,.09); color: var(--gold); font: 2rem/1 Georgia,serif; }
+    .mode-copy { display: grid; min-width: 0; gap: 5px; }
+    .mode-copy strong { color: #f2f5fb; font-size: .96rem; line-height: 1.2; }
+    .mode-copy small { color: #aab5c9; font-size: .74rem; line-height: 1.4; }
+    .mode-arrow { margin-left: auto; color: var(--gold); font-size: 1.15rem; }
+    .room-entry { width: min(600px,100%); margin: 28px auto 0; padding-top: 22px; border-top: 1px solid rgba(159,180,216,.18); }
+    .room-entry .panel-label { display: block; margin: 0 0 11px; color: #d7deeb; font-size: .76rem; letter-spacing: .1em; }
+    .room-row { display: flex; gap: 10px; margin: 0 auto; }
+    .room-input { min-width: 0; flex: 1; height: 50px; padding: 0 15px; color: var(--text); background: rgba(7,11,19,.72); border: 1px solid rgba(134,164,218,.27); border-radius: 11px; text-align: center; letter-spacing: .09em; font-size: .98rem; }
+    .room-input::placeholder { color: #75819a; letter-spacing: .04em; }
+    .room-entry .modal-button { min-width: 130px; min-height: 50px; margin: 0; border-radius: 11px; letter-spacing: .07em; }
+    .room-note { min-height: 20px; margin: 11px 0 0; color: #aab5c9; font-size: .75rem; line-height: 1.45; }
+    .reconnect-button { min-height: 40px; margin-top: 12px; padding: 0 16px; border: 1px solid rgba(134,164,218,.3); border-radius: 10px; background: rgba(31,43,64,.75); color: #e4eaf5; cursor: pointer; }
+    .reconnect-button:hover { border-color: var(--gold); color: var(--gold); }
+    .menu-footer { margin: 26px 0 0; color: #77839a; font-size: .68rem; letter-spacing: .09em; }
+
+    .chat-toggle { display:none; min-height:43px; border:1px solid rgba(255,209,102,.4); border-radius:9px; background:linear-gradient(145deg,rgba(44,57,78,.95),rgba(24,33,49,.98)); color:#e8edf6; cursor:pointer; font-size:.67rem; font-weight:850; letter-spacing:.08em; transition:background .18s,border-color .18s,color .18s; }
+    .chat-toggle:hover { border-color:var(--gold); color:var(--gold); }
+    body.online .controls-row { grid-template-columns:minmax(0,1fr) 44px 50px 68px; gap:6px; }
     body.online .chat-toggle { display:block; }
     body.online .difficulty { display:none; }
-    .chat-box { position:fixed; z-index:14; right:18px; bottom:72px; width:min(340px,calc(100vw - 24px)); height:min(420px,60dvh); display:flex; flex-direction:column; border:1px solid var(--line); border-radius:14px; background:var(--panel-strong); box-shadow:0 18px 50px #0009; backdrop-filter:blur(14px); overflow:hidden; }
+    .chat-box { position:fixed; z-index:40; right:calc(332px + 30px); bottom:24px; width:min(340px,calc(100vw - 390px)); height:min(420px,60dvh); display:flex; flex-direction:column; border:1px solid var(--line); border-radius:16px; background:var(--panel-strong); box-shadow:0 18px 50px #0009; backdrop-filter:blur(14px); overflow:hidden; }
     .chat-head { padding:12px 14px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); font-weight:800; }
     .chat-list { flex:1; overflow:auto; padding:10px; display:flex; flex-direction:column; gap:8px; }
-    .chat-msg { padding:8px 10px; border-radius:10px; background:#ffffff0b; font-size:.82rem; overflow-wrap:anywhere; }
+    .chat-msg { max-width:92%; padding:8px 10px; border-radius:10px; background:#ffffff0b; font-size:.82rem; overflow-wrap:anywhere; line-height:1.45; }
     .chat-msg.self { align-self:flex-end; background:#496a9d45; }
     .chat-msg small { display:block; margin-bottom:3px; opacity:.65; font-size:.65rem; }
     .chat-send { display:flex; gap:6px; padding:9px; border-top:1px solid var(--line); }
     .chat-send input { flex:1; min-width:0; height:39px; padding:0 10px; border:1px solid var(--line); border-radius:8px; background:#0c111b; color:var(--text); }
     .chat-send button { min-width:58px; border:0; border-radius:8px; background:#bc8d37; color:#16120b; font-weight:800; }
     .online-status { display:none; color:#8fd9a0; font-size:.7rem; }
-    .room-badge { display:none; align-items:center; gap:7px; padding:5px 8px 5px 11px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--gold); font-size:.72rem; letter-spacing:.12em; font-weight:800; }
+    .room-badge { display:none; align-items:center; gap:6px; padding:5px 7px 5px 10px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--gold); font-size:.72rem; letter-spacing:.08em; font-weight:800; white-space:nowrap; }
     body.online .room-badge { display:flex; }
-    .room-badge button { border:0; border-radius:999px; padding:5px 8px; background:#ffffff13; color:var(--text); font-size:.65rem; cursor:pointer; }
+    .room-badge button { min-height:28px; padding:4px 7px; border:1px solid rgba(255,255,255,.11); border-radius:999px; background:#ffffff13; color:var(--text); font-size:.61rem; font-weight:800; letter-spacing:.04em; cursor:pointer; }
+    .room-badge button:hover { border-color:var(--gold); color:var(--gold); }
     body.online .online-status { display:block; }
-    @media(max-width:480px) { .mode-options{grid-template-columns:1fr}.chat-box{right:12px;bottom:68px} }
+    #flat-board.black-perspective { transform:translate(-50%,-50%) rotate(180deg); }
+    #flat-board.black-perspective .flat-piece { transform:rotate(180deg); }
+    @media (max-width: 900px) {
+      .chat-box { right:12px; bottom:calc(205px + var(--safe-bottom)); width:min(360px,calc(100vw - 24px)); height:min(420px,46dvh); }
+    }
+    @media (max-width: 560px) {
+      .topbar { gap:6px; }
+      .brand { gap:0; }
+      .brand-subtitle, #status-pill { display:none; }
+      .room-badge { gap:4px; padding:4px 5px 4px 8px; font-size:.65rem; letter-spacing:.045em; }
+      .room-badge button { min-height:26px; padding:3px 6px; font-size:.57rem; }
+    }
+    @media (max-width: 520px) {
+      .mode-overlay { padding-left:10px; padding-right:10px; }
+      .mode-card { min-height:calc(100dvh - 20px); max-height:calc(100dvh - 20px); padding:24px 18px max(22px,env(safe-area-inset-bottom)); border-radius:22px; }
+      .menu-piece { width:56px; height:56px; margin-bottom:12px; border-radius:18px; font-size:2.8rem; }
+      .mode-kicker { font-size:.61rem; }
+      .mode-options { grid-template-columns:1fr; gap:10px; margin-top:22px; }
+      .mode-option { min-height:76px; padding:12px 14px; border-radius:13px; }
+      .mode-icon { flex-basis:42px; width:42px; height:42px; font-size:1.75rem; }
+      .mode-copy strong { font-size:.9rem; }
+      .mode-copy small { font-size:.7rem; }
+      .room-entry { margin-top:21px; padding-top:17px; }
+      .room-row { gap:8px; }
+      .room-input { height:46px; padding:0 9px; font-size:.86rem; }
+      .room-entry .modal-button { min-width:103px; min-height:46px; padding:0 10px; font-size:.65rem; }
+      .menu-footer { margin-top:17px; font-size:.61rem; }
+      .chat-box { right:10px; bottom:calc(205px + var(--safe-bottom)); width:calc(100vw - 20px); height:min(360px,44dvh); }
+    }
+    @media (max-width: 340px) {
+      .room-badge { gap:3px; padding-left:6px; font-size:.6rem; }
+      .room-badge button { padding-left:4px; padding-right:4px; }
+      body.online .controls-row { grid-template-columns:minmax(0,1fr) 40px 44px 58px; gap:5px; }
+      .mode-card { padding-left:13px; padding-right:13px; }
+      .room-entry .modal-button { min-width:91px; }
+    }
 
   </style>
 </head>
 <body>
 
-  <section id="mode-overlay" class="overlay mode-overlay" aria-label="Choose game mode">
+  <section id="mode-overlay" class="overlay mode-overlay" aria-label="Choose a game mode">
     <div class="glass-modal mode-card">
-      <h1 class="modal-title">STAUNTON CHESS</h1>
-      <p class="modal-subtitle">Choose how you want to play</p>
+      <div class="mode-hero">
+        <span class="menu-piece" aria-hidden="true">♟</span>
+        <p class="mode-kicker">YOUR NEXT MATCH</p>
+        <h1 class="mode-title">STAUNTON <span>CHESS</span></h1>
+        <p class="modal-subtitle">A classic game, your way. Choose an opponent to begin.</p>
+      </div>
       <div class="mode-options">
-        <button id="mode-ai" class="mode-option" type="button">Play vs AI</button>
-        <button id="mode-create" class="mode-option" type="button">Create online room</button>
+        <button id="mode-ai" class="mode-option" type="button">
+          <span class="mode-icon" aria-hidden="true">♙</span>
+          <span class="mode-copy"><strong>Play vs Computer</strong><small>Choose your challenge and make your move.</small></span>
+          <span class="mode-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button id="mode-create" class="mode-option" type="button">
+          <span class="mode-icon" aria-hidden="true">♞</span>
+          <span class="mode-copy"><strong>Play a Friend</strong><small>Create a room and share its code.</small></span>
+          <span class="mode-arrow" aria-hidden="true">↗</span>
+        </button>
       </div>
       <div class="room-entry">
-        <label for="room-code-input" class="panel-label">Join with a 10-digit room code</label>
-        <div class="room-row"><input id="room-code-input" class="room-input" inputmode="numeric" maxlength="10" placeholder="0000000000" aria-label="10-digit room code"><button id="mode-join" class="modal-button" style="margin:0;min-width:96px" type="button">JOIN</button></div>
-        <p id="room-note" class="room-note" role="status" aria-live="polite">اتاق آنلاین از سرویس داخلی Cloudflare استفاده می‌کند.</p>
-        <button id="room-reconnect" class="view-button" type="button" hidden>Reconnect to saved room</button>
-        <div id="room-created" hidden><p>Share this room code with your friend:</p><div id="room-code-display" class="room-code"></div><button id="room-copy" class="modal-button" type="button">COPY CODE</button></div>
+        <label for="room-code-input" class="panel-label">Have a room code?</label>
+        <div class="room-row">
+          <input id="room-code-input" class="room-input" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit code" aria-label="Enter a 10-digit room code">
+          <button id="mode-join" class="modal-button" type="button">JOIN GAME</button>
+        </div>
+        <p id="room-note" class="room-note" role="status" aria-live="polite">Enter a friend's code, or create a room to invite them.</p>
+        <button id="room-reconnect" class="reconnect-button" type="button" hidden>Return to your saved game</button>
       </div>
+      <p class="menu-footer">One board. Two sides. Your next move starts here.</p>
     </div>
   </section>
-  <button id="chat-toggle" class="chat-toggle" type="button">Chat</button>
   <section id="chat-box" class="chat-box" hidden aria-label="Online chat">
     <header class="chat-head"><span>Room chat</span><button id="chat-close" type="button" aria-label="Close chat">×</button></header>
     <div id="chat-list" class="chat-list" aria-live="polite"></div>
@@ -586,7 +710,7 @@
         <span id="status-text">Your Move</span>
         <span class="status-dots" aria-hidden="true">...</span>
       </div>
-      <div id="room-badge" class="room-badge" title="Share this code to invite the other player"><span id="live-room-code">----------</span><button id="room-copy-live" type="button">COPY</button></div>
+      <div id="room-badge" class="room-badge" aria-label="Room invitation"><span id="live-room-code">----------</span><button id="room-copy-live" type="button" title="Copy room code">COPY</button><button id="room-share-live" type="button" title="Share room invitation">SHARE</button></div>
     </header>
 
     <section class="stage" aria-label="Chess board">
@@ -639,6 +763,7 @@
           <button id="restart-button" class="control-button restart-button" type="button">RESTART</button>
           <button id="mute-button" class="control-button mute-button" type="button" aria-label="Mute sound" title="Mute sound">🔊</button>
           <button id="view-toggle" class="view-button" type="button" aria-pressed="false">2D</button>
+          <button id="chat-toggle" class="chat-toggle" type="button" aria-label="Open room chat">CHAT</button>
         </div>
       </div>
     </aside>
@@ -1186,6 +1311,21 @@
         return data;
       };
       const stopRoomPolling = () => { if (game.pollTimer) clearInterval(game.pollTimer); game.pollTimer = null; };
+      function updatePlayerPresentation(isOnline, color = 'w') {
+        const ownToken = ui.playerYou.querySelector('.player-token');
+        const opponentToken = ui.playerAI.querySelector('.player-token');
+        const opponentColor = color === 'w' ? 'b' : 'w';
+        ownToken.classList.toggle('white', color === 'w'); ownToken.classList.toggle('black', color === 'b');
+        opponentToken.classList.toggle('white', opponentColor === 'w'); opponentToken.classList.toggle('black', opponentColor === 'b');
+        ui.playerYou.querySelector('.player-name').textContent = isOnline ? `You · ${color === 'w' ? 'White' : 'Black'}` : 'You';
+        ui.playerAI.querySelector('.player-name').textContent = isOnline ? `Opponent · ${opponentColor === 'w' ? 'White' : 'Black'}` : 'Computer';
+      }
+      function setPlayerPerspective(color) {
+        game.playerColor = color === 'b' ? 'b' : 'w';
+        ui.flatBoard.classList.toggle('black-perspective', game.playerColor === 'b');
+        if (game.camera && game.controls) resizeRenderer();
+        renderFlatBoard();
+      }
       const connectRoom = async (kind, code = '') => {
         note(kind === 'create' ? 'Creating room…' : kind === 'join' ? 'Joining room…' : 'Reconnecting…');
         try {
@@ -1199,24 +1339,37 @@
             data = await requestRoom(endpoint, {});
           }
           localStorage.setItem('staunton-chess-room', JSON.stringify({ code: data.code, token: data.token, color: data.color }));
-          stopRoomPolling(); game.mode = 'online'; game.playerColor = data.color; game.roomSession = { code: data.code, token: data.token };
+          stopRoomPolling(); game.mode = 'online'; setPlayerPerspective(data.color); updatePlayerPresentation(true, data.color); game.roomSession = { code: data.code, token: data.token };
           game.revision = -1; game.chatIds = new Set(); byId('chat-list').replaceChildren();
           byId('live-room-code').textContent = data.code; ui.restart.textContent = 'LEAVE ROOM'; ui.statusText.textContent = 'Connected';
-          if (kind === 'create') { byId('room-code-display').textContent = data.code; byId('room-created').hidden = false; }
           document.body.classList.add('online'); byId('brand-subtitle').textContent = `Online · ${data.color === 'w' ? 'White' : 'Black'}`;
           showGame(); handleRoomSnapshot(data); note(`You play ${data.color === 'w' ? 'White' : 'Black'} · waiting for opponent.`);
           pollRoom(); game.pollTimer = setInterval(pollRoom, 1100);
         } catch (error) { note(error.message || 'Could not connect.'); if (error.data?.state) handleRoomSnapshot(error.data); }
       };
-      byId('mode-ai').addEventListener('click', () => { stopRoomPolling(); game.roomSession = null; game.mode = 'ai'; game.playerColor = 'w'; byId('brand-subtitle').textContent = 'vs AI'; showGame(); });
+      byId('mode-ai').addEventListener('click', () => { stopRoomPolling(); game.roomSession = null; game.mode = 'ai'; setPlayerPerspective('w'); updatePlayerPresentation(false, 'w'); document.body.classList.remove('online'); byId('chat-box').hidden = true; ui.restart.textContent = 'RESTART'; byId('brand-subtitle').textContent = 'vs AI'; showGame(); });
       byId('mode-create').addEventListener('click', () => connectRoom('create'));
       byId('room-reconnect').addEventListener('click', () => connectRoom('resume'));
       try { if (JSON.parse(localStorage.getItem('staunton-chess-room') || 'null')?.token) byId('room-reconnect').hidden = false; } catch {}
       byId('mode-join').addEventListener('click', () => { const code = byId('room-code-input').value.trim(); if (!/^\d{10}$/.test(code)) { note('Enter exactly 10 digits.'); return; } connectRoom('join', code); });
       byId('room-code-input').addEventListener('input', (event) => { event.target.value = event.target.value.replace(/\D/g, '').slice(0, 10); });
-      const copyRoomCode = async () => { try { await navigator.clipboard.writeText(byId('live-room-code').textContent); note('Room code copied.'); } catch { note('Select and copy the room code.'); } };
-      byId('room-copy').addEventListener('click', copyRoomCode);
+      const copyRoomCode = async () => {
+        const code = byId('live-room-code').textContent;
+        try { await navigator.clipboard.writeText(code); ui.statusText.textContent = 'Code copied'; }
+        catch { ui.statusText.textContent = `Room code: ${code}`; }
+      };
+      const shareRoomInvite = async () => {
+        const code = byId('live-room-code').textContent;
+        const invitation = { title: 'Join my chess game', text: `Let's play chess! Enter room code ${code} to join.` };
+        if (navigator.share) {
+          try { await navigator.share(invitation); return; }
+          catch (error) { if (error?.name === 'AbortError') return; }
+        }
+        try { await navigator.clipboard.writeText(invitation.text); ui.statusText.textContent = 'Invite copied'; }
+        catch { ui.statusText.textContent = `Room code: ${code}`; }
+      };
       byId('room-copy-live').addEventListener('click', copyRoomCode);
+      byId('room-share-live').addEventListener('click', shareRoomInvite);
       byId('chat-toggle').addEventListener('click', () => { byId('chat-box').hidden = !byId('chat-box').hidden; });
       byId('chat-close').addEventListener('click', () => { byId('chat-box').hidden = true; });
       byId('chat-form').addEventListener('submit', async (event) => {
@@ -1996,9 +2149,10 @@
         game.controls.enablePan = false;
         game.controls.minPolarAngle = THREE.MathUtils.degToRad(45);
         game.controls.maxPolarAngle = THREE.MathUtils.degToRad(45);
-        // Camera starts facing the board straight-on; allow exactly 45 degrees to either side.
-        game.controls.minAzimuthAngle = -Math.PI / 4;
-        game.controls.maxAzimuthAngle = Math.PI / 4;
+        // Keep the orbit arc centered on the player's own side of the board.
+        const azimuthCenter = game.playerColor === 'b' ? Math.PI : 0;
+        game.controls.minAzimuthAngle = azimuthCenter - Math.PI / 4;
+        game.controls.maxAzimuthAngle = azimuthCenter + Math.PI / 4;
         game.controls.minDistance = 6;
         game.controls.maxDistance = 16;
         game.controls.enableDamping = true;
@@ -2033,9 +2187,12 @@
         const fitDistance = Math.max(9.2, 4.85 / Math.tan(verticalFov / 2), 4.9 / (Math.tan(verticalFov / 2) * Math.max(0.45, aspect)));
         const distance = Math.min(15.85, fitDistance);
         const polar = THREE.MathUtils.degToRad(45);
-        const direction = new THREE.Vector3(0, Math.cos(polar), Math.sin(polar));
+        const direction = new THREE.Vector3(0, Math.cos(polar), game.playerColor === 'b' ? -Math.sin(polar) : Math.sin(polar));
         game.camera.position.copy(game.controls ? game.controls.target : new THREE.Vector3(0, 0.12, 0)).addScaledVector(direction, distance);
         if (game.controls) {
+          const azimuthCenter = game.playerColor === 'b' ? Math.PI : 0;
+          game.controls.minAzimuthAngle = azimuthCenter - Math.PI / 4;
+          game.controls.maxAzimuthAngle = azimuthCenter + Math.PI / 4;
           game.controls.target.set(0, 0.12, 0);
           game.controls.update();
           game.idleBaseCamera = game.camera.position.clone();
@@ -2220,8 +2377,13 @@
         });
         ui.restart.addEventListener('click', () => {
           ensureAudio(); playSound('ui_click');
-          if (game.mode === 'online') { stopRoomPolling(); game.roomSession = null; game.mode = 'ai'; game.playerColor = 'w'; document.body.classList.remove('online'); byId('chat-box').hidden = true; byId('room-created').hidden = true; byId('mode-overlay').hidden = false; byId('brand-subtitle').textContent = 'vs AI'; ui.restart.textContent = 'RESTART'; restartGame(); }
-          else restartGame();
+          if (game.mode === 'online') {
+            stopRoomPolling(); game.roomSession = null; game.mode = 'ai';
+            setPlayerPerspective('w'); updatePlayerPresentation(false, 'w');
+            document.body.classList.remove('online'); byId('chat-box').hidden = true;
+            byId('mode-overlay').hidden = false; byId('brand-subtitle').textContent = 'vs AI';
+            ui.restart.textContent = 'RESTART'; restartGame();
+          } else restartGame();
         });
         ui.playAgain.addEventListener('click', () => {
           ensureAudio(); playSound('ui_click');
@@ -2288,6 +2450,7 @@
             fragment.appendChild(square);
           }
         }
+        ui.flatBoard.classList.toggle('black-perspective', game.playerColor === 'b');
         ui.flatBoard.replaceChildren(fragment);
       }
 
